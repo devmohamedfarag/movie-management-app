@@ -1,0 +1,27 @@
+<div class="confirm-dialog">
+  <div mat-dialog-title [class]="getTitleClass()">
+    <mat-icon *ngIf="data.showIcon" class="dialog-icon">{{data.icon}}</mat-icon>
+    <span class="dialog-title-text">{{data.title}}</span>
+  </div>
+  
+  <mat-dialog-content class="dialog-content">
+    <p [innerHTML]="data.message"></p>
+  </mat-dialog-content>
+  
+  <mat-dialog-actions class="dialog-actions">
+    <button 
+      mat-button 
+      (click)="onCancel()"
+      class="cancel-button">
+      {{data.cancelText}}
+    </button>
+    <button 
+      mat-raised-button 
+      [color]="getButtonColor()"
+      (click)="onConfirm()"
+      class="confirm-button">
+      {{data.confirmText}}
+    </button>
+  </mat-dialog-actions>
+</div>
+

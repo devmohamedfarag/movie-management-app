@@ -1,0 +1,264 @@
+<div class="omdb-search">
+  <!-- Header -->
+  <div class="search-header">
+    <h2>
+      <mat-icon>search</mat-icon>
+      Search OMDB Database
+    </h2>
+    
+    <div class="header-actions">
+      <button 
+        mat-raised-button 
+        color="primary" 
+        [disabled]="selection.selected.length === 0 || addingMovies"
+        (click)="addSelectedMovies()">
+        <mat-icon>add</mat-icon>
+        Add Selected ({{selection.selected.length}})
+      </button>
+    </div>
+  </div>
+
+  <!-- Search Form -->
+  <mat-card class="search-card">
+    <mat-card-header>
+      <mat-card-title>Search Criteria</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="searchForm" (ngSubmit)="onSearch()">
+        <div class="search-row">
+          <!-- Search Query -->
+          <mat-form-field appearance="outline" class="search-field">
+            <mat-label>Search Movies</mat-label>
+            <input matInput 
+                   formControlName="query"
+                   placeholder="Enter movie title, actor, or keyword"
+                   (keyup.enter)="onSearch()">
+            <mat-icon matSuffix>search</mat-icon>
+            <mat-error *ngIf="searchForm.get('query')?.hasError('required')">
+              Search query is required
+            </mat-error>
+            <mat-error *ngIf="searchForm.get('query')?.hasError('minlength')">
+              Minimum 2 characters required
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Type Filter -->
+          <mat-form-field appearance="outline" class="filter-field">
+            <mat-label>Type</mat-label>
+            <mat-select formControlName="type">
+              <mat-option *ngFor="let type of searchTypes" [value]="type.value">
+                {{type.label}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <!-- Year Filter -->
+          <mat-form-field appearance="outline" class="filter-field">
+            <mat-label>Year</mat-label>
+            <input matInput 
+                   formControlName="year"
+                   type="number"
+                   placeholder="e.g., 2023">
+            <mat-error *ngIf="searchForm.get('year')?.hasError('min')">
+              Year must be after 1900
+            </mat-error>
+            <mat-error *ngIf="searchForm.get('year')?.hasError('max')">
+              Year cannot be in the future
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Search Button -->
+          <button 
+            mat-raised-button 
+            color="primary" 
+            type="submit"
+            [disabled]="!searchForm.valid || searching">
+            <mat-icon>search</mat-icon>
+            Search
+          </button>
+
+          <!-- Clear Button -->
+          <button 
+            mat-raised-button 
+            type="button"
+            (click)="clearSearch()">
+            <mat-icon>clear</mat-icon>
+            Clear
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Search Results -->
+  <mat-card class="results-card" *ngIf="searchResults.length > 0 || searching">
+    <mat-card-header>
+      <mat-card-title>
+        Search Results
+        <span *ngIf="totalResults > 0" class="results-count">
+          ({{totalResults}} found)
+        </span>
+      </mat-card-title>
+      
+      <!-- Select All Checkbox -->
+      <div class="select-all-container" *ngIf="searchResults.length > 0">
+        <mat-checkbox 
+          (change)="$event ? masterToggle() : null"
+          [checked]="selection.hasValue() && isAllSelected()"
+          [indeterminate]="selection.hasValue() && !isAllSelected()">
+          Select All
+        </mat-checkbox>
+      </div>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <!-- Loading -->
+      <div *ngIf="searching" class="loading-container">
+        <mat-spinner></mat-spinner>
+        <p>Searching OMDB database...</p>
+      </div>
+
+      <!-- Results Grid -->
+      <div *ngIf="!searching && searchResults.length > 0" class="results-grid">
+        <mat-card 
+          *ngFor="let movie of searchResults" 
+          class="movie-card"
+          [class.selected]="selection.isSelected(movie)">
+          
+          <!-- Selection Checkbox -->
+          <div class="selection-checkbox">
+            <mat-checkbox 
+              (click)="$event.stopPropagation()"
+              (change)="$event ? selection.toggle(movie) : null"
+              [checked]="selection.isSelected(movie)">
+            </mat-checkbox>
+          </div>
+
+          <!-- Movie Poster -->
+          <div class="movie-poster-container">
+            <img 
+              [src]="movie.Poster !== 'N/A' ? movie.Poster : 'assets/images/no-poster.png'" 
+              [alt]="movie.Title"
+              class="movie-poster"
+              onerror="this.src='assets/images/no-poster.png'">
+          </div>
+
+          <!-- Movie Info -->
+          <mat-card-content class="movie-info">
+            <h3 class="movie-title" [matTooltip]="movie.Title">
+              {{truncateText(movie.Title, 30)}}
+            </h3>
+            
+            <div class="movie-meta">
+              <mat-chip class="year-chip">{{movie.Year}}</mat-chip>
+              <mat-chip class="type-chip" [color]="movie.Type === 'movie' ? 'primary' : 'accent'">
+                {{movie.Type}}
+              </mat-chip>
+            </div>
+
+            <p class="movie-id">
+              <mat-icon>movie</mat-icon>
+              IMDb ID: {{movie.imdbID}}
+            </p>
+          </mat-card-content>
+
+          <!-- Movie Actions -->
+          <mat-card-actions class="movie-actions">
+            <button 
+              mat-icon-button 
+              matTooltip="View Details"
+              (click)="viewMovieDetails(movie)">
+              <mat-icon>visibility</mat-icon>
+            </button>
+            
+            <button 
+              mat-raised-button 
+              color="primary"
+              [disabled]="addingMovies"
+              (click)="addSingleMovie(movie)">
+              <mat-icon>add</mat-icon>
+              Add to Database
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+
+      <!-- No Results -->
+      <div *ngIf="!searching && searchResults.length === 0 && searchForm.get('query')?.value" 
+           class="no-results">
+        <mat-icon>search_off</mat-icon>
+        <h3>No Movies Found</h3>
+        <p>Try different search terms or adjust your filters.</p>
+      </div>
+
+      <!-- Pagination -->
+      <div *ngIf="!searching && searchResults.length > 0 && getTotalPages() > 1" 
+           class="pagination-container">
+        <mat-card class="pagination-card">
+          <div class="pagination-info">
+            Showing page {{currentPage}} of {{getTotalPages()}} 
+            ({{totalResults}} total results)
+          </div>
+          
+          <div class="pagination-controls">
+            <button 
+              mat-icon-button 
+              [disabled]="currentPage === 1"
+              (click)="onPageChange(1)"
+              matTooltip="First Page">
+              <mat-icon>first_page</mat-icon>
+            </button>
+            
+            <button 
+              mat-icon-button 
+              [disabled]="currentPage === 1"
+              (click)="onPageChange(currentPage - 1)"
+              matTooltip="Previous Page">
+              <mat-icon>chevron_left</mat-icon>
+            </button>
+
+            <div class="page-numbers">
+              <button 
+                *ngFor="let page of getPageNumbers()"
+                mat-button
+                [class.current-page]="page === currentPage"
+                [disabled]="page === -1"
+                (click)="page !== -1 && onPageChange(page)">
+                <span *ngIf="page === -1">...</span>
+                <span *ngIf="page !== -1">{{page}}</span>
+              </button>
+            </div>
+
+            <button 
+              mat-icon-button 
+              [disabled]="currentPage === getTotalPages()"
+              (click)="onPageChange(currentPage + 1)"
+              matTooltip="Next Page">
+              <mat-icon>chevron_right</mat-icon>
+            </button>
+            
+            <button 
+              mat-icon-button 
+              [disabled]="currentPage === getTotalPages()"
+              (click)="onPageChange(getTotalPages())"
+              matTooltip="Last Page">
+              <mat-icon>last_page</mat-icon>
+            </button>
+          </div>
+        </mat-card>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Adding Movies Progress -->
+  <div *ngIf="addingMovies" class="adding-progress">
+    <mat-card>
+      <mat-card-content>
+        <div class="progress-container">
+          <mat-spinner diameter="40"></mat-spinner>
+          <span>Adding movies to database...</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

@@ -1,0 +1,268 @@
+.omdb-search .search-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.omdb-search .search-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #333;
+}
+
+.omdb-search .search-header .header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.omdb-search .search-card {
+  margin-bottom: 20px;
+}
+
+.omdb-search .search-card .search-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.omdb-search .search-card .search-row .search-field {
+  flex: 3;
+  min-width: 250px;
+}
+
+.omdb-search .search-card .search-row .filter-field {
+  flex: 1;
+  min-width: 120px;
+}
+
+.omdb-search .search-card .search-row button {
+  height: 56px;
+  margin-left: 8px;
+}
+
+.omdb-search .search-card .search-row button:first-of-type {
+  margin-left: 16px;
+}
+
+.omdb-search .results-card .mat-mdc-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.omdb-search .results-card .mat-mdc-card-header .results-count {
+  color: #666;
+  font-weight: normal;
+  font-size: 0.9em;
+}
+
+.omdb-search .results-card .mat-mdc-card-header .select-all-container {
+  display: flex;
+  align-items: center;
+}
+
+.omdb-search .results-card .loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px;
+}
+
+.omdb-search .results-card .loading-container p {
+  margin-top: 16px;
+  color: #666;
+}
+
+.omdb-search .results-card .results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.omdb-search .results-card .results-grid .movie-card {
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.omdb-search .results-card .results-grid .movie-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.omdb-search .results-card .results-grid .movie-card.selected {
+  border: 2px solid #3f51b5;
+  background-color: #f3f4ff;
+}
+
+.omdb-search .results-card .results-grid .movie-card .selection-checkbox {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  background: white;
+  border-radius: 50%;
+  padding: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.omdb-search .results-card .results-grid .movie-card .movie-poster-container {
+  text-align: center;
+  padding: 16px 16px 0 16px;
+}
+
+.omdb-search .results-card .results-grid .movie-card .movie-poster-container .movie-poster {
+  width: 120px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.omdb-search .results-card .results-grid .movie-card .movie-info {
+  padding: 16px;
+}
+
+.omdb-search .results-card .results-grid .movie-card .movie-info .movie-title {
+  font-size: 1.1em;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+  color: #333;
+  line-height: 1.3;
+}
+
+.omdb-search .results-card .results-grid .movie-card .movie-info .movie-meta {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.omdb-search .results-card .results-grid .movie-card .movie-info .movie-meta .year-chip {
+  background-color: #e8f5e8;
+  color: #2e7d32;
+}
+
+.omdb-search .results-card .results-grid .movie-card .movie-info .movie-meta .type-chip {
+  font-size: 0.8em;
+}
+
+.omdb-search .results-card .results-grid .movie-card .movie-info .movie-id {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  font-size: 0.85em;
+  color: #666;
+}
+
+.omdb-search .results-card .results-grid .movie-card .movie-info .movie-id .mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.omdb-search .results-card .results-grid .movie-card .movie-actions {
+  padding: 0 16px 16px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.omdb-search .results-card .results-grid .movie-card .movie-actions button.mat-mdc-raised-button {
+  flex: 1;
+  margin-left: 8px;
+}
+
+.omdb-search .results-card .no-results {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+}
+
+.omdb-search .results-card .no-results .mat-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.omdb-search .results-card .no-results h3 {
+  margin: 16px 0 8px 0;
+  font-weight: 400;
+}
+
+.omdb-search .results-card .no-results p {
+  margin: 0;
+  opacity: 0.7;
+}
+
+.omdb-search .results-card .pagination-container {
+  margin-top: 24px;
+}
+
+.omdb-search .results-card .pagination-container .pagination-card {
+  padding: 16px;
+}
+
+.omdb-search .results-card .pagination-container .pagination-card .pagination-info {
+  text-align: center;
+  margin-bottom: 16px;
+  color: #666;
+  font-size: 0.9em;
+}
+
+.omdb-search .results-card .pagination-container .pagination-card .pagination-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.omdb-search .results-card .pagination-container .pagination-card .pagination-controls .page-numbers {
+  display: flex;
+  gap: 4px;
+  margin: 0 16px;
+}
+
+.omdb-search .results-card .pagination-container .pagination-card .pagination-controls .page-numbers button {
+  min-width: 40px;
+  height: 40px;
+}
+
+.omdb-search .results-card .pagination-container .pagination-card .pagination-controls .page-numbers button.current-page {
+  background-color: #3f51b5;
+  color: white;
+}
+
+.omdb-search .results-card .pagination-container .pagination-card .pagination-controls .page-numbers button:disabled {
+  opacity: 0.5;
+}
+
+.omdb-search .adding-progress {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+.omdb-search .adding-progress .mat-mdc-card {
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.omdb-search .adding-progress .progress-container {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px;
+}
+
+.omdb-search .adding-progress .progress-container span {
+  font-weight: 500;
+  color: #333;
+}

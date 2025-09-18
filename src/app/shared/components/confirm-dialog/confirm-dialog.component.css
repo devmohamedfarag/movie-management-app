@@ -1,0 +1,106 @@
+.confirm-dialog {
+  min-width: 300px;
+  max-width: 500px;
+}
+
+.confirm-dialog .mat-mdc-dialog-title {
+  margin: 0;
+  padding: 20px 24px 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.confirm-dialog .dialog-title-danger {
+  color: #d32f2f;
+}
+
+.confirm-dialog .dialog-title-warning {
+  color: #f57c00;
+}
+
+.confirm-dialog .dialog-title-success {
+  color: #388e3c;
+}
+
+.confirm-dialog .dialog-title-primary {
+  color: #1976d2;
+}
+
+.confirm-dialog .dialog-icon {
+  font-size: 28px;
+  width: 28px;
+  height: 28px;
+}
+
+.confirm-dialog .dialog-title-text {
+  flex: 1;
+}
+
+.confirm-dialog .dialog-content {
+  padding: 16px 24px;
+}
+
+.confirm-dialog .dialog-content p {
+  margin: 0;
+  line-height: 1.5;
+  color: #666;
+  font-size: 14px;
+}
+
+.confirm-dialog .dialog-actions {
+  padding: 8px 24px 20px 24px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.confirm-dialog .cancel-button {
+  min-width: 80px;
+}
+
+.confirm-dialog .confirm-button {
+  min-width: 80px;
+}
+
+/* Hover effects */
+.confirm-dialog .cancel-button:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+/* Focus styles */
+.confirm-dialog .cancel-button:focus,
+.confirm-dialog .confirm-button:focus {
+  outline: 2px solid #1976d2;
+  outline-offset: 2px;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+  .confirm-dialog {
+    min-width: 280px;
+    max-width: 90vw;
+  }
+  
+  .confirm-dialog .mat-mdc-dialog-title {
+    padding: 16px 20px 0 20px;
+    font-size: 1.1rem;
+  }
+  
+  .confirm-dialog .dialog-content {
+    padding: 12px 20px;
+  }
+  
+  .confirm-dialog .dialog-actions {
+    padding: 8px 20px 16px 20px;
+    flex-direction: column-reverse;
+  }
+  
+  .confirm-dialog .cancel-button,
+  .confirm-dialog .confirm-button {
+    width: 100%;
+    margin: 4px 0;
+  }
+}

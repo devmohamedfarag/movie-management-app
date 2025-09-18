@@ -1,0 +1,116 @@
+<div class="movie-list-container">
+    <div class="header-section">
+        <div class="title-section">
+            <h1>Movie Collection</h1>
+            <div class="stats" *ngIf="movies.length > 0">
+                <span class="stat-item">
+                    <mat-icon>movie</mat-icon>
+                    {{ totalElements }} Movies
+                </span>
+                <span class="stat-item">
+                    <mat-icon>date_range</mat-icon>
+                    {{ getYearRange() }}
+                </span>
+                <span class="stat-item">
+                    <mat-icon>category</mat-icon>
+                    {{ getGenreCount() }} Types
+                </span>
+            </div>
+        </div>
+
+        <mat-form-field appearance="outline" class="search-field">
+            <mat-label>Search movies...</mat-label>
+            <input matInput [formControl]="searchControl" placeholder="Title, director, actor, or year">
+            <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+    </div>
+
+    @if (loading) {
+    <div class="loading-container">
+        <mat-spinner diameter="60"></mat-spinner>
+        <p>Loading your movie collection...</p>
+    </div>
+    }
+
+    @if(error){
+    <div class="error-container">
+        <mat-icon>error_outline</mat-icon>
+        <h3>Oops! Something went wrong</h3>
+        <p>{{ error }}</p>
+        <button mat-raised-button color="primary" (click)="loadMovies()">
+            <mat-icon>refresh</mat-icon>
+            Try Again
+        </button>
+    </div>
+    }
+
+    @if (!loading && !error) {
+    <div class="content-section">
+        @if (filteredMovies.length === 0 && searchControl.value) {
+        <div class="no-results">
+            <mat-icon>search_off</mat-icon>
+            <h3>No movies found</h3>
+            <p>No movies match your search for "{{ searchControl.value }}"</p>
+            <button mat-button (click)="searchControl.setValue('')">Clear Search</button>
+        </div>
+        }
+    </div>
+    }
+
+
+    @if (filteredMovies.length === 0 && !searchControl.value && movies.length === 0) {
+    <div class="empty-state">
+        <mat-icon>local_movies</mat-icon>
+        <h3>No movies available</h3>
+        <p>The movie collection is empty. Check back later!</p>
+    </div>
+    }
+
+    @if (filteredMovies.length > 0) {
+    <div class="movies-section">
+        @if (searchControl.value) {
+        <div class="results-info">
+            <p>Found {{ filteredMovies.length }} movie(s) matching "{{ searchControl.value }}"</p>
+        </div>
+        }
+    </div>
+    }
+
+    <div class="movie-grid">
+        <mat-card *ngFor="let movie of filteredMovies" class="movie-card" (click)="viewMovieDetails(movie)">
+            <div class="poster-container">
+                <img [src]="movie.poster !== 'N/A' ? movie.poster : 'assets/no-poster.jpg'" [alt]="movie.title"
+                    class="movie-poster" loading="lazy">
+                <div class="overlay">
+                    <button mat-fab color="primary" class="view-button">
+                        <mat-icon>visibility</mat-icon>
+                    </button>
+                </div>
+            </div>
+
+            <mat-card-content class="movie-info">
+                <h3 class="movie-title" [title]="movie.title">{{ movie.title }}</h3>
+                <div class="movie-details">
+                    <span class="year">{{ movie.year }}</span>
+                    <span class="separator">•</span>
+                    <span class="type">{{ movie.type | titlecase }}</span>
+                </div>
+                <p class="director" [title]="movie.director">
+                    <mat-icon class="small-icon">person</mat-icon>
+                    {{ movie.director }}
+                </p>
+            </mat-card-content>
+        </mat-card>
+    </div>
+
+    <!-- Pagination -->
+
+    @if(totalPages > 1){
+    <div class="pagination-container">
+        <mat-paginator [length]="totalElements" [pageSize]="pageSize" [pageSizeOptions]="[6, 12, 24, 48]"
+            [pageIndex]="currentPage" (page)="onPageChange($event.pageIndex)" showFirstLastButtons>
+        </mat-paginator>
+    </div>
+    }
+
+</div>

@@ -1,0 +1,44 @@
+<h2>User Dashboard</h2>
+
+<table mat-table [dataSource]="movies" class="mat-elevation-z8">
+  <ng-container matColumnDef="poster">
+    <th mat-header-cell *matHeaderCellDef> Poster </th>
+    <td mat-cell *matCellDef="let movie">
+      <img [src]="movie.poster" alt="{{movie.title}}" width="50">
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="title">
+    <th mat-header-cell *matHeaderCellDef> Title </th>
+    <td mat-cell *matCellDef="let movie"> {{movie.title}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="year">
+    <th mat-header-cell *matHeaderCellDef> Year </th>
+    <td mat-cell *matCellDef="let movie"> {{movie.year}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef> Actions </th>
+    <td mat-cell *matCellDef="let movie">
+      <button mat-button color="primary" (click)="viewDetails(movie.id)">Details</button>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>
+
+<!-- Movie details -->
+<div *ngIf="selectedMovie" class="details">
+  <h3>{{selectedMovie.title}} ({{selectedMovie.year}})</h3>
+  <p><strong>Director:</strong> {{selectedMovie.director}}</p>
+  <p><strong>Actors:</strong> {{selectedMovie.actors}}</p>
+  <img [src]="selectedMovie.poster" alt="{{selectedMovie.title}}" width="150">
+
+  <!-- Rating Component -->
+<div *ngIf="selectedMovie?.id as movieId" class="rating-section">
+  <h4>Ratings for {{ selectedMovie.title }}</h4>
+  <app-rating [movieId]="movieId"></app-rating>
+</div>
+</div>

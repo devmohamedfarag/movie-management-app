@@ -1,0 +1,97 @@
+<div class="admin-dashboard">
+  <!-- Header -->
+  <mat-toolbar class="dashboard-header">
+    <span class="header-title">
+      <mat-icon>admin_panel_settings</mat-icon>
+      Admin Dashboard
+    </span>
+    
+    <span class="spacer"></span>
+    
+    <span class="welcome-text">Welcome, {{adminName}}</span>
+    
+    <button mat-raised-button color="warn" (click)="logout()" class="logout-btn">
+      <mat-icon>logout</mat-icon>
+      Logout
+    </button>
+  </mat-toolbar>
+
+  <!-- Dashboard Stats -->
+  <div class="dashboard-stats">
+    <mat-card class="stat-card">
+      <mat-card-header>
+        <mat-icon mat-card-avatar class="movies-icon">movie</mat-icon>
+        <mat-card-title>Total Movies</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="stat-number">{{totalMovies}}</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-header>
+        <mat-icon mat-card-avatar class="users-icon">people</mat-icon>
+        <mat-card-title>Total Users</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="stat-number">{{totalUsers}}</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-header>
+        <mat-icon mat-card-avatar class="activity-icon">trending_up</mat-icon>
+        <mat-card-title>Recent Activity</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="stat-number">{{recentActivity.length}}</div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Main Content Tabs -->
+  <mat-tab-group (selectedTabChange)="onTabChanged($event)" class="main-tabs">
+    
+    <!-- Movie Management Tab -->
+    <mat-tab label="Movie Management">
+      <div class="tab-content">
+        <app-movie-management></app-movie-management>
+      </div>
+    </mat-tab>
+
+    <!-- OMDB Search Tab -->
+    <mat-tab label="Search OMDB">
+      <div class="tab-content">
+        <app-omdb-search></app-omdb-search>
+      </div>
+    </mat-tab>
+
+
+    <!-- Activity Log Tab -->
+    <mat-tab label="Activity Log">
+      <div class="tab-content">
+        <mat-card class="activity-card">
+          <mat-card-header>
+            <mat-card-title>Recent System Activity</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <mat-list>
+              <mat-list-item *ngFor="let activity of recentActivity">
+                <mat-icon matListItemIcon>history</mat-icon>
+                <div matListItemTitle>{{activity.action}}: {{activity.item}}</div>
+                <div matListItemLine>{{activity.time}}</div>
+              </mat-list-item>
+            </mat-list>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </mat-tab>
+
+  </mat-tab-group>
+</div>
+
+<!-- Loading Overlay -->
+<div *ngIf="loadingService.loading$ | async" class="loading-overlay">
+  <mat-spinner diameter="50"></mat-spinner>
+  <p>Loading...</p>
+</div>

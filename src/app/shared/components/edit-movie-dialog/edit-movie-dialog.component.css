@@ -1,0 +1,69 @@
+.edit-movie-dialog .dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.edit-movie-dialog .dialog-header h2 {
+  margin: 0;
+  color: #333;
+  font-weight: 500;
+}
+
+.edit-movie-dialog .dialog-content {
+  padding: 24px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.edit-movie-dialog .dialog-content .movie-form .form-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.edit-movie-dialog .dialog-content .movie-form .form-row.two-columns .mat-mdc-form-field {
+  flex: 1;
+}
+
+.edit-movie-dialog .dialog-content .movie-form .form-row .full-width {
+  width: 100%;
+}
+
+.edit-movie-dialog .dialog-content .movie-form .mat-mdc-form-field {
+  width: 100%;
+}
+
+.edit-movie-dialog .dialog-content .movie-form .poster-preview {
+  margin-top: 16px;
+  padding: 16px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+}
+
+.edit-movie-dialog .dialog-content .movie-form .poster-preview h4 {
+  margin: 0 0 12px 0;
+  color: #333;
+}
+
+.edit-movie-dialog .dialog-content .movie-form .poster-preview .preview-image {
+  max-width: 150px;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.edit-movie-dialog .dialog-actions {
+  padding: 16px 24px;
+  border-top: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.edit-movie-dialog .dialog-actions button .mat-icon {
+  margin-right: 4px;
+}

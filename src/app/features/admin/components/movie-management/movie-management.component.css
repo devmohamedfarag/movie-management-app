@@ -1,0 +1,117 @@
+.movie-management .management-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.movie-management .management-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #333;
+}
+
+.movie-management .management-header .header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.movie-management .filter-card {
+  margin-bottom: 20px;
+}
+
+.movie-management .filter-card .filter-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.movie-management .filter-card .filter-row .search-field {
+  flex: 2;
+  min-width: 200px;
+}
+
+.movie-management .filter-card .filter-row .filter-field {
+  flex: 1;
+  min-width: 150px;
+}
+
+.movie-management .filter-card .filter-row button {
+  height: 56px;
+}
+
+.movie-management .table-card .loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px;
+}
+
+.movie-management .table-card .loading-container p {
+  margin-top: 16px;
+  color: #666;
+}
+
+.movie-management .table-card .mat-mdc-table {
+  width: 100%;
+}
+
+.movie-management .table-card .mat-mdc-table .mat-mdc-header-cell {
+  font-weight: 600;
+  color: #333;
+}
+
+.movie-management .table-card .mat-mdc-table .movie-poster {
+  width: 50px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.movie-management .table-card .mat-mdc-table .movie-title strong {
+  display: block;
+  font-size: 1em;
+  margin-bottom: 4px;
+}
+
+.movie-management .table-card .mat-mdc-table .movie-title small {
+  color: #666;
+  font-size: 0.85em;
+}
+
+.movie-management .table-card .mat-mdc-table .mat-mdc-chip-set .mat-mdc-chip {
+  margin-right: 4px;
+  font-size: 0.8em;
+}
+
+.movie-management .table-card .mat-mdc-table .mat-mdc-cell .mat-mdc-icon-button {
+  margin: 0 2px;
+}
+
+.movie-management .table-card .no-data {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+}
+
+.movie-management .table-card .no-data .mat-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.movie-management .table-card .no-data h3 {
+  margin: 16px 0 8px 0;
+  font-weight: 400;
+}
+
+.movie-management .table-card .no-data p {
+  margin: 0;
+  opacity: 0.7;
+}

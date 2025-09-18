@@ -1,0 +1,143 @@
+<div class="movie-details-container" *ngIf="!loading">
+    <button mat-icon-button class="back-button" (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+    </button>
+
+    <div *ngIf="error" class="error-container">
+        <mat-icon>error_outline</mat-icon>
+        <h2>{{ error }}</h2>
+        <button mat-raised-button color="primary" (click)="goBack()">
+            Go Back to Movies
+        </button>
+    </div>
+
+    <div *ngIf="movie && !error" class="movie-content">
+        <div class="movie-hero">
+            <div class="poster-section">
+                <img [src]="movie.poster !== 'N/A' ? movie.poster : 'assets/no-poster.jpg'" [alt]="movie.title"
+                    class="movie-poster-large">
+            </div>
+
+            <div class="movie-info-section">
+                <h1 class="movie-title">{{ movie.title }}</h1>
+
+                <div class="movie-meta">
+                    <span class="year">{{ movie.year }}</span>
+                    <span class="separator">•</span>
+                    <span class="type">{{ movie.type | titlecase }}</span>
+                </div>
+
+                <div class="rating-overview">
+                    <div class="average-rating">
+                        <div class="stars-display">
+                            <mat-icon *ngFor="let star of [1,2,3,4,5]; let i = index" [class]="getStarIcon(i) === 'star' ? 'star-filled' : 
+                         getStarIcon(i) === 'star_half' ? 'star-half' : 'star-empty'">
+                                {{ getStarIcon(i) }}
+                            </mat-icon>
+                        </div>
+                        <div class="rating-text">
+                            <span class="average-score">{{ averageRating | number:'1.1-1' }}</span>
+                            <span class="rating-count">({{ ratings.length }} rating{{ ratings.length !== 1 ? 's' : ''
+                                }})</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="movie-details">
+                    <div class="detail-row">
+                        <mat-icon>person</mat-icon>
+                        <span class="label">Director:</span>
+                        <span class="value">{{ movie.director }}</span>
+                    </div>
+                    <div class="detail-row">
+                        <mat-icon>group</mat-icon>
+                        <span class="label">Cast:</span>
+                        <span class="value">{{ movie.actors }}</span>
+                    </div>
+                    <div class="detail-row" *ngIf="movie.imdbId">
+                        <mat-icon>movie</mat-icon>
+                        <span class="label">IMDB ID:</span>
+                        <span class="value">{{ movie.imdbId }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rating Section -->
+        <mat-card class="rating-section">
+            <mat-card-header>
+                <mat-card-title>Rate This Movie</mat-card-title>
+                <mat-card-subtitle>Share your opinion with other movie lovers</mat-card-subtitle>
+            </mat-card-header>
+
+            <mat-card-content>
+                <div class="user-rating">
+                    <p *ngIf="userRating === 0">Click on a star to rate this movie:</p>
+                    <p *ngIf="userRating > 0">Your rating: {{ userRating }} star{{ userRating !== 1 ? 's' : '' }}</p>
+
+                    <div class="interactive-stars">
+                        <button *ngFor="let star of [1,2,3,4,5]; let i = index" mat-icon-button
+                            [class]="userRating > i ? 'star-selected' : 'star-unselected'"
+                            (click)="onRatingChange(i + 1)" [disabled]="ratingLoading">
+                            <mat-icon>{{ userRating > i ? 'star' : 'star_border' }}</mat-icon>
+                        </button>
+                    </div>
+
+                    <div *ngIf="ratingLoading" class="rating-loading">
+                        <mat-spinner diameter="20"></mat-spinner>
+                        <span>Saving your rating...</span>
+                    </div>
+                </div>
+            </mat-card-content>
+        </mat-card>
+
+        <!-- Ratings Distribution -->
+        <mat-card class="ratings-distribution" *ngIf="ratings.length > 0">
+            <mat-card-header>
+                <mat-card-title>Rating Distribution</mat-card-title>
+            </mat-card-header>
+
+            <mat-card-content>
+                <div class="distribution-chart">
+                    <div *ngFor="let item of getRatingDistribution()" class="distribution-row">
+                        <span class="star-label">{{ item.stars }} star{{ item.stars !== 1 ? 's' : '' }}</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" [style.width.%]="item.percentage">
+                            </div>
+                        </div>
+                        <span class="count-label">{{ item.count }}</span>
+                    </div>
+                </div>
+            </mat-card-content>
+        </mat-card>
+
+        <!-- Individual Ratings -->
+        <mat-card class="individual-ratings" *ngIf="ratings.length > 0">
+            <mat-card-header>
+                <mat-card-title>User Reviews ({{ ratings.length }})</mat-card-title>
+            </mat-card-header>
+
+            <mat-card-content>
+                <div class="rating-list">
+                    <div *ngFor="let rating of ratings" class="rating-item">
+                        <div class="rating-header">
+                            <span class="username">{{ rating.username }}</span>
+                            <div class="user-stars">
+                                <mat-icon *ngFor="let star of [1,2,3,4,5]; let i = index"
+                                    [class]="i < rating.score ? 'star-filled' : 'star-empty'">
+                                    {{ i < rating.score ? 'star' : 'star_border' }} </mat-icon>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div>
+
+@if(loading){
+<div class="loading-container">
+    <mat-spinner diameter="60"></mat-spinner>
+    <p>Loading movie details...</p>
+</div>
+}
